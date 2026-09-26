@@ -1,88 +1,43 @@
 # My Dotfiles
 
-Personal macOS setup. Quick install for new machines.
-
-## What's Here
-
-- **Apps**: Brewfile with all the tools I use
-- **macOS tweaks**: Dock hide improvements, Finder settings, fast keyboard repeat
-- **Shell**: zsh with good aliases and functions, starship prompt, Atuin history per directory
-- **Terminal**: Ghostty config
-- **Window management**: yabai + skhd configs
-- **Git**: Decent defaults and shortcuts
-- **Backup**: Backrest configuration template (requires setup)
-- **Weekly cleanup**: LaunchAgent that runs `weekly-cleanup.sh` Sundays 03:15
+My macOS setup. `Brewfile` installs my apps, CLI tools and VS Code extensions. `install.sh` symlinks the configs in `.config/`, applies macOS settings and registers a weekly cleanup job. Git signs commits through the 1Password SSH agent. Backrest needs manual setup, see `.config/backrest/README.md`.
 
 ## Setup
 
-New machine. Open Terminal and run:
+New Mac:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/McKenzieJDan/dotfiles/master/bootstrap.sh)"
 ```
 
-This installs Homebrew (and the Xcode Command Line Tools), clones this repo to
-`~/git/dotfiles`, and runs `install.sh`.
+This installs Homebrew, clones the repo to `~/git/dotfiles` and runs `install.sh`.
 
-Existing clone:
+Existing clone: `./install.sh`. Safe to re-run.
 
-```bash
-./install.sh
-```
-
-Either way installs everything and sets up symlinks. Re-run anytime.
+Then unlock the 1Password SSH agent for commit signing.
 
 ## Key Bindings
 
-Window management (Cmd + Alt + Ctrl + ...):
-- `F`: Toggle fullscreen
-- `S`: Toggle floating  
-- `Arrow Keys`: Focus windows
-- `Shift + Arrow Keys`: Move windows
-- `Shift + 1-9`: Move to space
+Cmd + Alt + Ctrl + ... Full list in `.config/skhd/skhdrc`.
 
-## Notes
-
-- Update Git name/email in `~/.gitconfig`
-- Update computer name in `macos-setup.sh`
-- Configure Backrest: see `.config/backrest/README.md`
-
-## Files
-
-```
-Brewfile                    # Homebrew package list
-bootstrap.sh                # Curl-able entry point for a new machine
-install.sh                  # Auto-setup script
-macos-setup.sh             # System preferences
-update-everything.sh       # Update script
-cleanup.sh                 # Manual interactive cleanup
-weekly-cleanup.sh          # Automated cleanup (run by LaunchAgent)
-launchagents/              # LaunchAgent plist templates
-.config/
-  ├── ghostty/             # Terminal
-  ├── git/                 # Git configuration
-  ├── zsh/                 # Shell configuration
-  ├── starship/            # Prompt
-  ├── atuin/               # Shell history
-  ├── yabai/               # Window manager
-  ├── skhd/                # Hotkey daemon
-  ├── karabiner/           # Keyboard remapping
-  └── backrest/            # Backup configuration
-```
+- `Arrow Keys`: focus window
+- `Shift + Arrow Keys`: swap window
+- `Shift + 1-9`: move window to space
+- `F`: fullscreen
+- `S`: float
+- `Return`: Ghostty
 
 ## Maintenance
 
-```bash
-update-everything
-```
+- `update-everything`: update everything
+- `./cleanup.sh`: interactive cleanup
 
 ## Weekly cleanup
 
-`install.sh` registers a LaunchAgent that runs `weekly-cleanup.sh` every Sunday at 03:15 (or next wake if asleep). Clears brew/npm/go caches, MCP runtime caches, stremio cache, restic cache, and Trash items older than 30 days. Logs to `~/Library/Logs/weekly-cleanup.log`.
+Runs `weekly-cleanup.sh` Sundays at 03:15, or at next wake. Clears brew/npm/go, MCP, Stremio and restic caches, and Trash older than 30 days.
 
 ```bash
 ./weekly-cleanup.sh                              # run now
-launchctl start io.mckenz.weekly-cleanup         # trigger via launchd
 tail -50 ~/Library/Logs/weekly-cleanup.log       # check log
 launchctl unload ~/Library/LaunchAgents/io.mckenz.weekly-cleanup.plist  # disable
 ```
