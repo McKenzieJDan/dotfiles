@@ -117,3 +117,7 @@ keybind = shift+enter=text:\n
 
 # Send the raw ctrl+v byte (0x16) so Claude Code's image paste works
 keybind = ctrl+v=text:\x16
+
+# Toggle mouse capture by apps. Turn it off so cmd+click opens links
+# and drag selects text inside Claude Code fullscreen mode
+keybind = cmd+shift+m=toggle_mouse_reporting
