@@ -25,7 +25,7 @@ Cmd + Alt + Ctrl + ... Full list in `.config/skhd/skhdrc`.
 - `Shift + 1-9`: move window to space
 - `F`: fullscreen
 - `S`: float
-- `Return`: Ghostty
+- `Return`: Rex
 
 ## Maintenance
 
