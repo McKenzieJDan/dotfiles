@@ -1,3 +1,4 @@
+tap "0xdeafcafe/yap"
 tap "asmvik/formulae"
 tap "garethgeorge/backrest-tap"
 tap "stripe/stripe-cli"
@@ -43,6 +44,12 @@ brew "atuin"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
+# Code analysis
+brew "gitleaks"
+brew "scc"
+brew "semgrep"
+brew "trivy"
+
 # Media
 brew "ffmpeg"
 brew "atomicparsley"
@@ -50,6 +57,7 @@ brew "poppler"
 brew "sdl2_image"
 brew "sdl2_mixer"
 brew "sdl2_ttf"
+brew "tesseract"
 
 # Window management
 brew "asmvik/formulae/skhd"
@@ -83,6 +91,7 @@ cask "slack"
 cask "visual-studio-code"
 cask "vlc"
 cask "whatsapp"
+cask "yap"
 cask "zoom"
 cask "transmission"
 cask "stremio"
