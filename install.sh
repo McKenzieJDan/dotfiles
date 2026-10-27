@@ -68,6 +68,7 @@ fi
 step "Brewfile ($(grep -cE '^(brew|cask|mas|vscode) ' "$DOTFILES_DIR/Brewfile") packages, this is the slow part)"
 cd "$DOTFILES_DIR"
 # Homebrew refuses to install from untrusted third-party taps since mid-2026
+brew trust 0xdeafcafe/yap 2>/dev/null || true
 brew trust garethgeorge/backrest-tap 2>/dev/null || true
 brew trust asmvik/formulae 2>/dev/null || true
 brew trust stripe/stripe-cli 2>/dev/null || true
