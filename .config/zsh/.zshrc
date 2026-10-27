@@ -133,3 +133,8 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 posthog-key() {
   security find-generic-password -a "$USER" -s posthog-personal-api-key -w 2>/dev/null
 }
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/mckzio/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
