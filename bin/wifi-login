@@ -1,0 +1,40 @@
+#!/bin/zsh
+# Log in to a captive Wi-Fi portal when macOS does not show the login window.
+# - Pauses Tailscale, because its VPN and DNS can stop the portal redirect.
+# - Opens a plain HTTP page so the network can redirect to its login page.
+# - Waits for internet access, then starts Tailscale again.
+
+probe() {
+  curl -s -m 5 http://captive.apple.com/hotspot-detect.html | grep -q Success
+}
+
+if probe; then
+  echo "Already online. Nothing to do."
+  exit 0
+fi
+
+ts_was_up=0
+if command -v tailscale >/dev/null && tailscale status >/dev/null 2>&1; then
+  ts_was_up=1
+  echo "Pausing Tailscale..."
+  tailscale down
+fi
+
+echo "Opening the login page..."
+open "http://neverssl.com"
+
+echo "Waiting for login (Ctrl-C to stop)..."
+for i in {1..120}; do
+  if probe; then
+    echo "Online."
+    break
+  fi
+  sleep 5
+done
+
+if (( ts_was_up )); then
+  echo "Starting Tailscale again..."
+  tailscale up
+fi
+
+probe || { echo "Still offline after 10 minutes."; exit 1; }
