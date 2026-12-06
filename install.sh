@@ -200,26 +200,6 @@ for script in "$DOTFILES_DIR/bin"/*; do
     log "Linked ~/.local/bin/$(basename "$script") → bin/$(basename "$script")"
 done
 
-step "LaunchAgents"
-# Install weekly-cleanup LaunchAgent (Sundays 03:15)
-log "Installing weekly-cleanup LaunchAgent..."
-LA_TEMPLATE="$DOTFILES_DIR/launchagents/io.mckenz.weekly-cleanup.plist.template"
-LA_TARGET="$HOME/Library/LaunchAgents/io.mckenz.weekly-cleanup.plist"
-if [ -f "$LA_TEMPLATE" ]; then
-    mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
-    sed -e "s|__DOTFILES_DIR__|$DOTFILES_DIR|g" \
-        -e "s|__HOME__|$HOME|g" \
-        "$LA_TEMPLATE" > "$LA_TARGET"
-    launchctl unload "$LA_TARGET" 2>/dev/null || true
-    if launchctl load -w "$LA_TARGET" 2>/dev/null; then
-        log "✅ weekly-cleanup scheduled (Sundays 03:15). Log: ~/Library/Logs/weekly-cleanup.log"
-    else
-        warn "weekly-cleanup plist installed but launchctl load failed. Try manually"
-    fi
-else
-    warn "weekly-cleanup template not found, skipping"
-fi
-
 step "macOS preferences"
 read -p "Do you want to run macOS system preferences setup? (y/N): " -n 1 -r || true
 echo

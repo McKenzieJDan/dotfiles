@@ -33,9 +33,9 @@ echo "🧹 Starting cleanup..."
 echo "Available space before cleanup: $SPACE_BEFORE"
 echo ""
 
-# The unattended steps live in weekly-cleanup.sh: package manager caches,
+# The steps that ask no questions live in weekly-cleanup.sh: package manager caches,
 # runtime caches and old Trash. This script adds the steps that need a person.
-log "Running the weekly cleanup steps..."
+log "Running weekly-cleanup.sh..."
 "$SCRIPT_DIR/weekly-cleanup.sh" || warn "weekly-cleanup.sh reported an error"
 
 if command -v brew &> /dev/null; then
