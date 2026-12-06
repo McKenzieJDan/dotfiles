@@ -98,20 +98,7 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 # 1Password SSH Agent
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
 
-# Amp CLI
-export PATH="$HOME/.amp/bin:$PATH"
-
-# Entire CLI shell completion
-if command -v entire >/dev/null; then
-  [[ -f ~/.config/zsh/_entire_completion ]] || entire completion zsh > ~/.config/zsh/_entire_completion
-  source ~/.config/zsh/_entire_completion
-fi
-
 command -v mise >/dev/null && eval "$(mise activate zsh)"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
 
 # PostHog personal API key (annotation:write), read from the keychain on demand.
 # Exporting it cost a keychain call per shell and put the key in the
