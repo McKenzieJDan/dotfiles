@@ -204,6 +204,15 @@ for vscode_file in settings.json keybindings.json; do
     log "Linked VS Code $vscode_file → .config/vscode/$vscode_file"
 done
 
+# Link personal scripts into ~/.local/bin, which .zshrc puts on PATH
+mkdir -p "$HOME/.local/bin"
+for script in "$DOTFILES_DIR/bin"/*; do
+    [ -f "$script" ] || continue
+    chmod +x "$script"
+    ln -sf "$script" "$HOME/.local/bin/$(basename "$script")"
+    log "Linked ~/.local/bin/$(basename "$script") → bin/$(basename "$script")"
+done
+
 step "Scripts and LaunchAgents"
 log "Making scripts executable..."
 chmod +x "$DOTFILES_DIR/macos-setup.sh"
