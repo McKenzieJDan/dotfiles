@@ -90,14 +90,6 @@ if command -v pip3 &> /dev/null; then
     find ~/git -type f -name "*.pyc" -delete 2>/dev/null || true
 fi
 
-# Rust cleanup
-if command -v cargo &> /dev/null; then
-    log "Cleaning Rust caches..."
-    
-    info "Clearing Cargo cache"
-    cargo cache -a 2>/dev/null || true
-fi
-
 # Go cleanup
 if command -v go &> /dev/null; then
     log "Cleaning Go caches..."
@@ -134,10 +126,6 @@ find ~/git -name ".DS_Store" -type f -delete 2>/dev/null || true
 
 info "Clearing Xcode derived data"
 rm -rf ~/Library/Developer/Xcode/DerivedData/* 2>/dev/null || true
-
-info "Clearing Xcode archives (keep if you need them!)"
-# Commented out by default - uncomment if you want to remove old archives
-# rm -rf ~/Library/Developer/Xcode/Archives/* 2>/dev/null || true
 
 info "Clearing iOS device support files (old versions)"
 find ~/Library/Developer/Xcode/iOS\ DeviceSupport/ -mindepth 1 -maxdepth 1 -mtime +30 -exec rm -rf {} \; 2>/dev/null || true

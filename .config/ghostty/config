@@ -111,8 +111,8 @@ keybind = cmd+shift+r=prompt_tab_title
 keybind = cmd+up=jump_to_prompt:-1
 keybind = cmd+down=jump_to_prompt:1
 
-# Shift+enter inserts a newline instead of submitting —
-# essential for multiline prompts in Claude Code
+# Shift+enter inserts a newline instead of submitting.
+# Multiline prompts need it in Claude Code
 keybind = shift+enter=text:\n
 
 # Send the raw ctrl+v byte (0x16) so Claude Code's image paste works

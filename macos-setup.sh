@@ -289,7 +289,7 @@ echo "Setting up update script..."
 if [ -f "$SCRIPT_DIR/update-everything.sh" ]; then
     chmod +x "$SCRIPT_DIR/update-everything.sh"
     echo "✅ update-everything.sh is executable"
-    echo "   Access via alias: update-everything (configured in .zsh/.aliases)"
+    echo "   Access via alias: update-everything (configured in .config/zsh/.aliases)"
 else
     echo "⚠️  update-everything.sh not found"
 fi

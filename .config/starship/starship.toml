@@ -1,4 +1,4 @@
-# Starship prompt — https://starship.rs/config
+# Starship prompt - https://starship.rs/config
 # Mostly defaults, which are already good. Tweaks below.
 
 # Projects on the external drive need longer than the 500ms default for a cold
