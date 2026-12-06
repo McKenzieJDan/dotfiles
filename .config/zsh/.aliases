@@ -74,5 +74,5 @@ alias dotfiles="cd $DOTFILES_DIR"
 # Backup management
 alias backups="open http://127.0.0.1:9898/"
 
-# SSH shortcuts
-alias mc="minecraft"
+# SSH shortcuts (connection details in ~/.ssh/config)
+alias mc="ssh minecraft"
