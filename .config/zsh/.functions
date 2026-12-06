@@ -136,11 +136,6 @@ tre() {
     tree -aC -I '.git|node_modules|bower_components' --dirsfirst "$@" | less -FRNX;
 }
 
-# SSH to Minecraft server (connection details in ~/.ssh/config)
-minecraft() {
-    ssh minecraft "$@"
-}
-
 # PostHog personal API key (annotation:write), read from the keychain on demand.
 # Exporting it cost a keychain call per shell and put the key in the
 # environment of every process. Callers run:
