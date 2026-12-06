@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Weekly disk cleanup — safe, idempotent. Runs via LaunchAgent io.mckenz.weekly-cleanup.
+# Weekly disk cleanup. Safe to re-run. Runs via LaunchAgent io.mckenz.weekly-cleanup.
 # Manual run:    ./weekly-cleanup.sh
 # Manual launchd trigger: launchctl start io.mckenz.weekly-cleanup
 # Log:           ~/Library/Logs/weekly-cleanup.log
@@ -48,7 +48,7 @@ if [ -d "$STREMIO_CACHE" ]; then
   rm -rf "$STREMIO_CACHE" 2>/dev/null || true
 fi
 
-# --- Trash (only items older than 30 days — keep recent deletes recoverable) ---
+# --- Trash (only items older than 30 days, so recent deletes stay recoverable) ---
 step "empty Trash (>30 days old)"
 find "$HOME/.Trash" -mindepth 1 -maxdepth 1 -mtime +30 -exec rm -rf {} + 2>/dev/null || true
 

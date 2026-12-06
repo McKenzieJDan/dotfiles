@@ -223,7 +223,7 @@ if [ -f "$LA_TEMPLATE" ]; then
     if launchctl load -w "$LA_TARGET" 2>/dev/null; then
         log "✅ weekly-cleanup scheduled (Sundays 03:15). Log: ~/Library/Logs/weekly-cleanup.log"
     else
-        warn "weekly-cleanup plist installed but launchctl load failed — try manually"
+        warn "weekly-cleanup plist installed but launchctl load failed. Try manually"
     fi
 else
     warn "weekly-cleanup template not found, skipping"
