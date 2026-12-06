@@ -1,6 +1,6 @@
 # My Dotfiles
 
-My macOS setup. `Brewfile` installs my apps, CLI tools and VS Code extensions. `install.sh` symlinks the configs in `.config/` and the scripts in `bin/`, installs my pipx tools, applies macOS settings and registers a weekly cleanup job. Git signs commits through the 1Password SSH agent. Backrest needs manual setup, see `.config/backrest/README.md`.
+My macOS setup. `Brewfile` installs my apps, CLI tools and VS Code extensions. `install.sh` symlinks the configs in `.config/` and the scripts in `bin/`, installs my pipx tools, applies macOS settings and registers a weekly cleanup job. Homebrew supplies the tool versions outside a project and mise supplies the versions a project pins, so no other version manager is installed. Git signs commits through the 1Password SSH agent. Backrest needs manual setup, see `.config/backrest/README.md`.
 
 ## Setup
 
