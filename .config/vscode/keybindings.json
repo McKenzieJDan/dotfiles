@@ -1,4 +1,4 @@
-// Mirrors the split and terminal keybindings in Ghostty
+// Split and terminal keybindings
 [
     // Splits
     { "key": "cmd+d", "command": "workbench.action.splitEditorRight", "when": "editorFocus" },

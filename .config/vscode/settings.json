@@ -2,7 +2,7 @@
     // Theme - always dark
     "window.autoDetectColorScheme": false,
     "workbench.colorTheme": "Tokyo Night",
-    // Cursor - match Ghostty
+    // Cursor
     "editor.cursorStyle": "block",
     "editor.cursorBlinking": "solid",
     "editor.padding.top": 8,
@@ -11,7 +11,7 @@
     "terminal.integrated.cursorStyle": "block",
     "terminal.integrated.cursorBlinking": false,
     "terminal.integrated.minimumContrastRatio": 1.1,
-    // Terminal behavior - match Ghostty
+    // Terminal behavior
     "terminal.integrated.macOptionIsMeta": true,
     "terminal.integrated.altClickMovesCursor": true,
     "terminal.integrated.copyOnSelection": true,
