@@ -58,6 +58,9 @@ HISTFILE=~/.config/zsh/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
 
+# Docker CLI completions. Docker Desktop writes them to this directory.
+fpath=($HOME/.docker/completions $fpath)
+
 autoload -Uz compinit
 if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then compinit; else compinit -C; fi
 
@@ -107,11 +110,6 @@ command -v mise >/dev/null && eval "$(mise activate zsh)"
 posthog-key() {
   security find-generic-password -a "$USER" -s posthog-personal-api-key -w 2>/dev/null
 }
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=(/Users/mckzio/.docker/completions $fpath)
-autoload -Uz compinit
-(( ${+_comps[docker]} )) || compinit
-# End of Docker CLI completions
 
 # tfx: run terraform in sphinx-environment/terraform/<dir> with that directory's scoped Exoscale key
 # from 1Password (vault AgoraCare). Passes the key inline, so the repo hook cannot override it.
