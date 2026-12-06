@@ -29,11 +29,6 @@ export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 # Python
 export PATH="$HOME/.local/bin:$PATH"
 
-# GPG
-if command -v gpgconf >/dev/null 2>&1; then
-  export GPG_TTY=$(tty)
-fi
-
 # FZF
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
