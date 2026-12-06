@@ -7,8 +7,6 @@ tap "stripe/stripe-cli"
 # Development tools
 brew "gh"
 brew "git"
-brew "gnupg"
-brew "pinentry-mac"
 brew "go"
 brew "jq"
 brew "mise"
