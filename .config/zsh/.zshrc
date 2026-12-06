@@ -102,11 +102,3 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
 
 command -v mise >/dev/null && eval "$(mise activate zsh)"
-
-# PostHog personal API key (annotation:write), read from the keychain on demand.
-# Exporting it cost a keychain call per shell and put the key in the
-# environment of every process. Callers run:
-#   POSTHOG_PERSONAL_API_KEY="$(posthog-key)" apps/mac/scripts/release.sh
-posthog-key() {
-  security find-generic-password -a "$USER" -s posthog-personal-api-key -w 2>/dev/null
-}
