@@ -196,18 +196,11 @@ done
 mkdir -p "$HOME/.local/bin"
 for script in "$DOTFILES_DIR/bin"/*; do
     [ -f "$script" ] || continue
-    chmod +x "$script"
     ln -sf "$script" "$HOME/.local/bin/$(basename "$script")"
     log "Linked ~/.local/bin/$(basename "$script") → bin/$(basename "$script")"
 done
 
-step "Scripts and LaunchAgents"
-log "Making scripts executable..."
-chmod +x "$DOTFILES_DIR/macos-setup.sh"
-chmod +x "$DOTFILES_DIR/update-everything.sh"
-chmod +x "$DOTFILES_DIR/cleanup.sh"
-chmod +x "$DOTFILES_DIR/weekly-cleanup.sh"
-
+step "LaunchAgents"
 # Install weekly-cleanup LaunchAgent (Sundays 03:15)
 log "Installing weekly-cleanup LaunchAgent..."
 LA_TEMPLATE="$DOTFILES_DIR/launchagents/io.mckenz.weekly-cleanup.plist.template"
@@ -225,11 +218,6 @@ if [ -f "$LA_TEMPLATE" ]; then
     fi
 else
     warn "weekly-cleanup template not found, skipping"
-fi
-
-# Make config scripts executable if they exist
-if [ -f "$DOTFILES_DIR/.config/yabai/yabairc" ]; then
-    chmod +x "$DOTFILES_DIR/.config/yabai/yabairc"
 fi
 
 step "macOS preferences"

@@ -282,18 +282,6 @@ else
     echo "Keeping current login banner"
 fi
 
-# Make update script executable
-echo ""
-echo "Setting up update script..."
-
-if [ -f "$SCRIPT_DIR/update-everything.sh" ]; then
-    chmod +x "$SCRIPT_DIR/update-everything.sh"
-    echo "✅ update-everything.sh is executable"
-    echo "   Access via alias: update-everything (configured in .config/zsh/.aliases)"
-else
-    echo "⚠️  update-everything.sh not found"
-fi
-
 # Restart affected applications. Chrome is not restarted: no setting above
 # touches it, and killing it loses open tabs.
 echo "Restarting affected applications..."
