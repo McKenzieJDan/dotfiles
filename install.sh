@@ -106,6 +106,11 @@ brew bundle install --verbose
 kill $PROGRESS_PID 2>/dev/null || true
 trap - EXIT
 
+step "pipx tools"
+for tool in aiven-client infomaniak lizard; do
+    pipx install "$tool" || warn "pipx install $tool failed"
+done
+
 step "nvm and Node.js"
 if [ ! -d "$HOME/.nvm" ]; then
     log "Installing nvm (Node Version Manager)..."
