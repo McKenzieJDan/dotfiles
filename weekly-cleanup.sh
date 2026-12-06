@@ -1,17 +1,9 @@
 #!/bin/zsh
-# Weekly disk cleanup. Safe to re-run. Runs via LaunchAgent io.mckenz.weekly-cleanup.
-# Manual run:    ./weekly-cleanup.sh (prints to the terminal)
-# Manual launchd trigger: launchctl start io.mckenz.weekly-cleanup
-# Log:           ~/Library/Logs/weekly-cleanup.log (scheduled runs only)
+# Disk cleanup that asks no questions. Safe to re-run.
 # cleanup.sh runs this script first, then adds the steps that need a person.
 
 set -u
 setopt NULL_GLOB  # unmatched globs expand to nothing instead of erroring
-
-LOG="$HOME/Library/Logs/weekly-cleanup.log"
-mkdir -p "$(dirname "$LOG")"
-# A scheduled run has no terminal, so it writes the log. A manual run prints.
-[ -t 1 ] || exec >>"$LOG" 2>&1
 
 echo "===== $(date '+%Y-%m-%d %H:%M:%S') start ====="
 BEFORE_KB=$(df -k /System/Volumes/Data | awk 'NR==2 {print $4}')
