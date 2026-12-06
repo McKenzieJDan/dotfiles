@@ -27,44 +27,23 @@ get_disk_space() {
 }
 
 SPACE_BEFORE=$(get_disk_space)
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "🧹 Starting cleanup..."
 echo "Available space before cleanup: $SPACE_BEFORE"
 echo ""
 
-# Homebrew cleanup
+# The unattended steps live in weekly-cleanup.sh: package manager caches,
+# runtime caches and old Trash. This script adds the steps that need a person.
+log "Running the weekly cleanup steps..."
+"$SCRIPT_DIR/weekly-cleanup.sh" || warn "weekly-cleanup.sh reported an error"
+
 if command -v brew &> /dev/null; then
-    log "Cleaning Homebrew caches..."
-    
-    info "Removing old versions of installed formulae"
-    brew cleanup -s || true
-    
-    info "Removing unused dependencies"
+    info "Removing unused Homebrew dependencies"
     brew autoremove -v || true
-    
-    info "Clearing Homebrew cache directory"
-    rm -rf "$(brew --cache)" 2>/dev/null || true
-    
-    info "Clearing downloads cache"
-    rm -rf ~/Library/Caches/Homebrew/* 2>/dev/null || true
-else
-    warn "Homebrew not found, skipping"
 fi
 
 # Node.js cleanup
-if command -v npm &> /dev/null; then
-    log "Cleaning Node.js caches..."
-    
-    info "Clearing npm cache"
-    npm cache clean --force 2>/dev/null || true
-    
-    info "Clearing npm temporary files"
-    rm -rf ~/.npm/_cacache 2>/dev/null || true
-    rm -rf ~/.npm/_logs 2>/dev/null || true
-else
-    warn "npm not found, skipping"
-fi
-
 if command -v yarn &> /dev/null; then
     info "Clearing Yarn cache"
     yarn cache clean 2>/dev/null || true
@@ -90,22 +69,10 @@ if command -v pip3 &> /dev/null; then
     find ~/git -type f -name "*.pyc" -delete 2>/dev/null || true
 fi
 
-# Go cleanup
-if command -v go &> /dev/null; then
-    log "Cleaning Go caches..."
-    
-    info "Clearing Go build cache"
-    # NOTE: not clearing -modcache (shared by all Go projects, expensive to rebuild).
-    go clean -cache -testcache 2>/dev/null || true
-fi
-
 # macOS system cleanup
 # ~/Library/Caches and ~/Library/Logs are not cleared as a whole. Apps keep
 # state there that does not regenerate, and the logs include this script's own.
 log "Cleaning macOS system caches..."
-
-info "Emptying Trash items older than 30 days"
-find ~/.Trash -mindepth 1 -maxdepth 1 -mtime +30 -exec rm -rf {} + 2>/dev/null || true
 
 info "Clearing Downloads folder .DS_Store files"
 find ~/Downloads -name ".DS_Store" -delete 2>/dev/null || true

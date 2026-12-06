@@ -1,15 +1,17 @@
 #!/bin/zsh
 # Weekly disk cleanup. Safe to re-run. Runs via LaunchAgent io.mckenz.weekly-cleanup.
-# Manual run:    ./weekly-cleanup.sh
+# Manual run:    ./weekly-cleanup.sh (prints to the terminal)
 # Manual launchd trigger: launchctl start io.mckenz.weekly-cleanup
-# Log:           ~/Library/Logs/weekly-cleanup.log
+# Log:           ~/Library/Logs/weekly-cleanup.log (scheduled runs only)
+# cleanup.sh runs this script first, then adds the steps that need a person.
 
 set -u
 setopt NULL_GLOB  # unmatched globs expand to nothing instead of erroring
 
 LOG="$HOME/Library/Logs/weekly-cleanup.log"
 mkdir -p "$(dirname "$LOG")"
-exec >>"$LOG" 2>&1
+# A scheduled run has no terminal, so it writes the log. A manual run prints.
+[ -t 1 ] || exec >>"$LOG" 2>&1
 
 echo "===== $(date '+%Y-%m-%d %H:%M:%S') start ====="
 BEFORE_KB=$(df -k /System/Volumes/Data | awk 'NR==2 {print $4}')
@@ -25,6 +27,25 @@ fi
 if command -v npm >/dev/null; then
   step "npm cache clean --force"
   npm cache clean --force || echo "(npm cache clean failed)"
+fi
+
+# npx keeps each package it has run, and npm cache clean does not remove them.
+# A running npx process loads files from there, so skip while one is alive.
+if [ -d "$HOME/.npm/_npx" ] && ! pgrep -f "$HOME/.npm/_npx" >/dev/null; then
+  step "rm npx package cache"
+  rm -rf "$HOME/.npm/_npx" || echo "(rm npx cache failed)"
+fi
+
+if command -v uv >/dev/null; then
+  step "uv cache prune"
+  # A running uv process holds the cache lock. Stop after 30s, not the default 300s.
+  UV_LOCK_TIMEOUT=30 uv cache prune || echo "(uv cache prune failed)"
+fi
+
+if command -v mise >/dev/null; then
+  step "mise prune"
+  # Removes the tool versions that no mise config asks for.
+  mise prune --yes || echo "(mise prune failed)"
 fi
 
 if command -v go >/dev/null; then

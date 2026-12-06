@@ -34,10 +34,10 @@ Cmd + Alt + Ctrl + ... Full list in `.config/skhd/skhdrc`.
 
 ## Weekly cleanup
 
-Runs `weekly-cleanup.sh` Sundays at 03:15, or at next wake. Clears brew/npm/go, MCP, Stremio and restic caches, and Trash older than 30 days.
+Runs `weekly-cleanup.sh` Sundays at 03:15, or at next wake. Clears the brew, npm, npx, uv and go caches, the MCP, Stremio and restic caches, mise tool versions that no project needs, and Trash older than 30 days. `./cleanup.sh` runs the same steps first.
 
 ```bash
-./weekly-cleanup.sh                              # run now
-tail -50 ~/Library/Logs/weekly-cleanup.log       # check log
+./weekly-cleanup.sh                              # run now, prints to the terminal
+tail -50 ~/Library/Logs/weekly-cleanup.log       # check the scheduled runs
 launchctl unload ~/Library/LaunchAgents/io.mckenz.weekly-cleanup.plist  # disable
 ```
