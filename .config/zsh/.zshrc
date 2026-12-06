@@ -29,11 +29,6 @@ export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 # Python
 export PATH="$HOME/.local/bin:$PATH"
 
-# pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-command -v pyenv >/dev/null && eval "$(pyenv init - --no-rehash)"
-
 # GPG
 if command -v gpgconf >/dev/null 2>&1; then
   export GPG_TTY=$(tty)
