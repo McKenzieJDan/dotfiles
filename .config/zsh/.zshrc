@@ -26,6 +26,9 @@ export PATH="$GOPATH/bin:$PATH"
 # Rust (Homebrew rustup is keg-only)
 export PATH="/opt/homebrew/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 
+# curl (Homebrew curl is keg-only; Apple's curl has no post-quantum key agreement)
+export PATH="/opt/homebrew/opt/curl/bin:$PATH"
+
 # Python
 export PATH="$HOME/.local/bin:$PATH"
 
