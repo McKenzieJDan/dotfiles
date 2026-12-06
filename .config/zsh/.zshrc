@@ -102,27 +102,3 @@ command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
 export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
 
 command -v mise >/dev/null && eval "$(mise activate zsh)"
-
-# PostHog personal API key (annotation:write), read from the keychain on demand.
-# Exporting it cost a keychain call per shell and put the key in the
-# environment of every process. Callers run:
-#   POSTHOG_PERSONAL_API_KEY="$(posthog-key)" apps/mac/scripts/release.sh
-posthog-key() {
-  security find-generic-password -a "$USER" -s posthog-personal-api-key -w 2>/dev/null
-}
-
-# tfx: run terraform in sphinx-environment/terraform/<dir> with that directory's scoped Exoscale key
-# from 1Password (vault AgoraCare). Passes the key inline, so the repo hook cannot override it.
-tfx() {
-  local item
-  case "$PWD" in
-    */terraform/dbaas) item="terraform-dbaas" ;;
-    */terraform/iam)   item="terraform-iam" ;;
-    */terraform/sphinx-cluster|*/terraform/keycloak-cluster) item="terraform-sphinx-cluster" ;;
-    *) echo "tfx: no key mapped for $PWD" >&2; return 1 ;;
-  esac
-  local k s
-  k=$(op read "op://AgoraCare/Exoscale API key - $item/username") || return 1
-  s=$(op read "op://AgoraCare/Exoscale API key - $item/credential") || return 1
-  EXOSCALE_API_KEY=$k EXOSCALE_API_SECRET=$s AWS_ACCESS_KEY_ID=$k AWS_SECRET_ACCESS_KEY=$s terraform "$@"
-}
