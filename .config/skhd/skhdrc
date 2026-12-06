@@ -2,11 +2,11 @@
 cmd + alt + ctrl - escape           :    yabai --restart-service
 
 # Open/focus Rex (caps_lock + enter)
-cmd + alt + ctrl - return           :    open -a "Rex Beta"
+cmd + alt + ctrl - return           :    open -a Rex
 
 # New floating centered Rex window (caps_lock + shift + enter)
 cmd + alt + ctrl + shift - return   :    yabai -m signal --add label=float_next_window_created event=window_created action='yabai -m signal --remove float_next_window_created; yabai -m window $YABAI_WINDOW_ID --toggle float --grid 5:6:2:1:2:3' ; \
-                                         if pgrep -x Rex >/dev/null; then open -a "Rex Beta" && sleep 0.2 && skhd -k "cmd - n"; else open -a "Rex Beta"; fi
+                                         if pgrep -x Rex >/dev/null; then open -a Rex && sleep 0.2 && skhd -k "cmd - n"; else open -a Rex; fi
 
 # App launchers (caps_lock + key)
 cmd + alt + ctrl - c                :    open -a "Visual Studio Code"
