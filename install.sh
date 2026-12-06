@@ -153,6 +153,12 @@ else
     warn ".config/git/.gitignore_global not found, skipping"
 fi
 
+# .zshrc points SSH_AUTH_SOCK at this short path. 1Password keeps the real
+# socket in its group container.
+mkdir -p "$HOME/.1password"
+ln -sfn "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" "$HOME/.1password/agent.sock"
+log "Linked ~/.1password/agent.sock → 1Password SSH agent"
+
 # Create .config directory and symlink config directories
 log "Setting up .config directory..."
 mkdir -p "$HOME/.config"
