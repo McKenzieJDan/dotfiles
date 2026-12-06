@@ -68,11 +68,9 @@ fi
 step "Brewfile ($(grep -cE '^(brew|cask|mas|vscode) ' "$DOTFILES_DIR/Brewfile") packages, this is the slow part)"
 cd "$DOTFILES_DIR"
 # Homebrew refuses to install from untrusted third-party taps since mid-2026
-brew trust 0xdeafcafe/yap 2>/dev/null || true
-brew trust anthropics/tap 2>/dev/null || true
-brew trust garethgeorge/backrest-tap 2>/dev/null || true
-brew trust asmvik/formulae 2>/dev/null || true
-brew trust stripe/stripe-cli 2>/dev/null || true
+grep "^tap " "$DOTFILES_DIR/Brewfile" | cut -d\" -f2 | while read -r tap; do
+    brew trust "$tap" 2>/dev/null || true
+done
 # Homebrew downloads casks in parallel and prints nothing until each one
 # finishes, so big apps look like a hang. Report the in-flight downloads
 # every 10s until brew bundle is done.
