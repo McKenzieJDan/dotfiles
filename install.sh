@@ -111,27 +111,6 @@ for tool in aiven-client infomaniak lizard; do
     pipx install "$tool" || warn "pipx install $tool failed"
 done
 
-step "nvm and Node.js"
-if [ ! -d "$HOME/.nvm" ]; then
-    log "Installing nvm (Node Version Manager)..."
-    # PROFILE=/dev/null stops the installer editing shell profiles; .zshrc loads nvm itself
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.0/install.sh | PROFILE=/dev/null bash
-    
-    # Load nvm for this session
-    export NVM_DIR="$HOME/.nvm"
-    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-    
-    # Install latest LTS version of Node.js
-    log "Installing latest LTS version of Node.js via nvm..."
-    nvm install --lts
-    nvm use --lts
-    nvm alias default 'lts/*'
-    
-    log "✅ nvm installed with Node.js $(node --version)"
-else
-    log "nvm already installed"
-fi
-
 # Backup existing dotfiles
 # The backup directory is created on first use, so a clean machine gets none.
 backup_dir="$HOME/.dotfiles_backup_$(date +%Y%m%d_%H%M%S)"
