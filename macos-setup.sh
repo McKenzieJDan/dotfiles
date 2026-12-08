@@ -94,14 +94,19 @@ defaults write -g com.apple.trackpad.scaling -float 5
 # Set mouse tracking speed (0-3 scale, uncomment if you use a mouse)
 # defaults write -g com.apple.mouse.scaling -int 2
 
-# Trackpad: enable tap to click for this user and for the login screen
-defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
+# Trackpad: enable tap to click and map the bottom right corner to right-click.
+# The built-in trackpad and a Bluetooth trackpad read different domains.
+for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
+    defaults write "$domain" Clicking -bool true
+    defaults write "$domain" TrackpadCornerSecondaryClick -int 2
+    defaults write "$domain" TrackpadRightClick -bool true
+done
+
+# Tap to click for this user and for the login screen
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
-# Trackpad: map bottom right corner to right-click
-defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadCornerSecondaryClick -int 2
-defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadRightClick -bool true
+# Corner right-click for this user
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.trackpadCornerClickBehavior -int 1
 defaults -currentHost write NSGlobalDomain com.apple.trackpad.enableSecondaryClick -bool true
 
