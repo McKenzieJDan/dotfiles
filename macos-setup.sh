@@ -130,9 +130,13 @@ defaults write NSGlobalDomain InitialKeyRepeat -int 10
 # Screen Settings
 echo "Configuring screen settings..."
 
-# Require password immediately after sleep or screen saver begins
-defaults write com.apple.screensaver askForPassword -int 1
-defaults write com.apple.screensaver askForPasswordDelay -int 0
+# Require password immediately after sleep or screen saver begins.
+# macOS ignores the old askForPasswordDelay default. sysadminctl asks for the
+# login password, so run it only when the delay is not immediate yet.
+if ! sysadminctl -screenLock status 2>&1 | grep -q "immediate"; then
+    sysadminctl -screenLock immediate -password - \
+        || echo "⚠️  Could not set the screen lock delay - set it in System Settings > Lock Screen"
+fi
 
 # Save screenshots to the desktop
 defaults write com.apple.screencapture location -string "${HOME}/Desktop"
