@@ -61,7 +61,7 @@ brew "tesseract"
 
 # Window management
 brew "asmvik/formulae/skhd"
-# yabai is a signed build from github.com/Staticpast/yabai. Run scripts/install-local.sh in that repo.
+# yabai is not here. Install it from a checkout of github.com/Staticpast/yabai with `mise run install`.
 
 # Backup
 brew "garethgeorge/backrest-tap/backrest"
