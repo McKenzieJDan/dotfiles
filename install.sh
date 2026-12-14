@@ -109,6 +109,16 @@ for tool in aiven-client infomaniak lizard; do
     pipx install "$tool" || warn "pipx install $tool failed"
 done
 
+step "Grok CLI"
+if [ -x "$HOME/.grok/bin/grok" ]; then
+    log "Grok CLI already installed"
+else
+    # The installer appends a block to the config file of the shell in $SHELL.
+    # .zshrc already has the PATH and completion lines, so SHELL=/bin/sh makes
+    # the installer skip that step.
+    (set -o pipefail; curl -fsSL https://x.ai/cli/install.sh | SHELL=/bin/sh bash) || warn "Grok CLI install failed"
+fi
+
 # Backup existing dotfiles
 # The backup directory is created on first use, so a clean machine gets none.
 backup_dir="$HOME/.dotfiles_backup_$(date +%Y%m%d_%H%M%S)"

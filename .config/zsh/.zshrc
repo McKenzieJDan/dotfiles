@@ -32,6 +32,9 @@ export PATH="/opt/homebrew/opt/curl/bin:$PATH"
 # Python
 export PATH="$HOME/.local/bin:$PATH"
 
+# Grok CLI (install.sh installs it, it updates itself)
+export PATH="$HOME/.grok/bin:$PATH"
+
 # FZF
 export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
@@ -58,6 +61,9 @@ SAVEHIST=10000
 
 # Docker CLI completions. Docker Desktop writes them to this directory.
 fpath=($HOME/.docker/completions $fpath)
+
+# Grok CLI completions. The Grok installer writes them to this directory.
+fpath=($HOME/.grok/completions/zsh $fpath)
 
 autoload -Uz compinit
 if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then compinit; else compinit -C; fi
