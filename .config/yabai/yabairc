@@ -40,3 +40,6 @@ yabai -m rule --add app="^Safari$" title="^(General|(Tab|Password|Website|Extens
 
 # Float notification center and similar
 yabai -m rule --add app="^(Notification Center|Control Center)$" manage=off
+
+# Float apps that hide their window on close. On macOS 27 a hidden window keeps its tile (asmvik/yabai#2857).
+yabai -m rule --add app="^(Bitwarden|NordVPN)$" manage=off
