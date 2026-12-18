@@ -105,7 +105,7 @@ kill $PROGRESS_PID 2>/dev/null || true
 trap - EXIT
 
 step "pipx tools"
-for tool in aiven-client infomaniak lizard; do
+for tool in lizard; do
     pipx install "$tool" || warn "pipx install $tool failed"
 done
 
