@@ -34,7 +34,15 @@ uv tool upgrade --all || log "uv: upgrade failed, continuing"
 
 log "Rust: update toolchains"
 # rustup is keg-only, so it is not in /opt/homebrew/bin.
-"$(brew --prefix rustup)/bin/rustup" update || log "Rust: update failed, continuing"
+rustup="$(brew --prefix rustup)/bin/rustup"
+if ! "$rustup" update; then
+  log "Rust: update failed, continuing"
+  # A failed download can leave the stable toolchain with no binaries. Reinstall it if rustc does not run.
+  if ! "$rustup" run stable rustc --version >/dev/null 2>&1; then
+    log "Rust: the stable toolchain is broken, reinstalling it"
+    { "$rustup" toolchain uninstall stable && "$rustup" toolchain install stable --profile default; } || log "Rust: reinstall failed, continuing"
+  fi
+fi
 
 if [[ "${SKIP_MACOS:-}" = "1" ]]; then
   log "Skipping macOS software updates (SKIP_MACOS=1)"
