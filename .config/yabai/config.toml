@@ -1,0 +1,22 @@
+# The settings of Yabai. The settings window changes this file and keeps your comments.
+# A key is the name of a config command: https://github.com/Staticpast/yabai/blob/staticpast/doc/yabai.asciidoc
+
+centered_layout = false
+centered_column_width = 2100
+centered_height = 0.90
+menubar_opacity = 1.00
+space_overview_modifier = "ctrl-alt"
+layout = "stack"
+window_gap = 10
+top_padding = 10
+bottom_padding = 10
+left_padding = 10
+right_padding = 10
+window_placement = "second_child"
+split_ratio = 0.50
+auto_balance = "off"
+focus_follows_mouse = "off"
+mouse_follows_focus = false
+mouse_modifier = "fn"
+mouse_action1 = "move"
+mouse_action2 = "resize"
