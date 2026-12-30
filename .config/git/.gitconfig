@@ -1,7 +1,6 @@
 [user]
 	name = Dan McKenzie
 	email = 16889045+McKenzieJDan@users.noreply.github.com
-	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF31Dcl0MtJYAQ0vde08Y63IQQX5mdkwPlmpFli+t9kK
 
 [credential]
 	helper = osxkeychain
@@ -130,9 +129,6 @@
 
 [gpg]
 	format = ssh
-
-[gpg "ssh"]
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
 [credential "https://github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
