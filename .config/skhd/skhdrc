@@ -44,11 +44,12 @@ cmd + alt + ctrl - 0x21             :    yabai -m space --layout float
 # Entire desktop bsp
 cmd + alt + ctrl - 0x1E             :    yabai -m space --layout bsp
 
-# Small space in middle
-cmd + alt + ctrl - k                :    yabai -m space --padding abs:100:100:300:300
+# Center windows, on or off
+cmd + alt + ctrl - k                :    yabai -m space --toggle centered
 
-# Big space
-cmd + alt + ctrl - l                :    yabai -m space --padding abs:5:5:5:5
+# Wider (=) and narrower (-) centered windows
+cmd + alt + ctrl - 0x18             :    yabai -m config centered_column_width +100
+cmd + alt + ctrl - 0x1B             :    yabai -m config centered_column_width -100
 
 # Equalise windows
 cmd + alt + ctrl - e                :    yabai -m space --balance
